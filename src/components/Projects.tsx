@@ -131,7 +131,7 @@ export const Projects = () => {
   }, []);
 
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8">
+    <section className="py-14 px-4 sm:px-6 lg:px-8">
       <span className="hash-span" id="Projects">
         &nbsp;
       </span>
@@ -139,7 +139,7 @@ export const Projects = () => {
       <div className="max-w-7xl mx-auto">
         <motion.div variants={textEntry(0)}>
           <p className="sm:text-lg text-sm text-primary uppercase tracking-wider text-center font-semibold">
-            My work
+            What I have built
           </p>
           <h2 className="text-gray-900 dark:text-white font-black md:text-6xl sm:text-5xl text-4xl text-center mt-2">
             Projects.
@@ -151,9 +151,9 @@ export const Projects = () => {
             variants={textEntry(0.1)}
             className="mt-6 text-muted-foreground text-base sm:text-lg max-w-3xl leading-relaxed text-center mx-auto"
           >
-            The following selected projects and research showcase my skills and experience
-            through real-world examples of my private work. Each is briefly described with
-            links to papers, code repositories, and live demos where available.
+            Software I built on my own time, from developer tools to full-stack apps.
+            Each comes with a short description and links to the code and live demos
+            where available.
           </motion.p>
         </div>
 

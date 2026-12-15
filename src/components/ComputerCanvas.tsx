@@ -1,21 +1,29 @@
 import { Suspense, useState, useEffect, useRef, useMemo } from 'react';
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Preload, useGLTF, useTexture, RoundedBox } from "@react-three/drei";
-import { afterEffects, cSharp, tensorflow, githubPng } from "../assets/assets";
+import { afterEffects, cSharp, pytorch, githubPng, monitorScreen } from "../assets/assets";
 import { useInView } from "framer-motion";
 import * as THREE from 'three';
 
 const Monitor = ({ isMobile }: { isMobile: boolean }) => {
   const { scene } = useGLTF('/3d_models/monitor.glb');
+  const screenTexture = useTexture(monitorScreen);
   const groupRef = useRef<THREE.Group>(null);
   
   // Clone the scene to avoid sharing between instances
   const clonedScene = useMemo(() => {
     const clone = scene.clone(true);
     // Ensure materials are visible
+    screenTexture.colorSpace = THREE.SRGBColorSpace;
+    screenTexture.anisotropy = 8;
     clone.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
+        // custom desktop on the screen, unlit so it glows like a display
+        if (mesh.name === 'Cube_RenderMonitor_0') {
+          mesh.material = new THREE.MeshBasicMaterial({ map: screenTexture, toneMapped: false });
+          return;
+        }
         if (mesh.material) {
           const material = mesh.material as THREE.MeshStandardMaterial;
           material.side = THREE.DoubleSide;
@@ -23,7 +31,7 @@ const Monitor = ({ isMobile }: { isMobile: boolean }) => {
       }
     });
     return clone;
-  }, [scene]);
+  }, [scene, screenTexture]);
   
   // Floating animation like the buttons
   useFrame((state) => {
@@ -110,7 +118,7 @@ const Scene = () => {
             
             <group scale={isMobile ? 0.6 : 1} position={isMobile ? [0, -1, 0] : [0, 0, 0]}>
                 <Button position={[-3, 0, 2]} icon={afterEffects} color="#1a8bed" floatSpeed={1.2} />
-                <Button position={[4, 2.5, -2]} icon={tensorflow} color="#ffaa00" floatSpeed={1.6} />
+                <Button position={[4, 2.5, -2]} icon={pytorch} color="#ffffff" floatSpeed={1.6} />
                 <Button position={[-3, 3, -2]} icon={githubPng} color="#cccccc" floatSpeed={1.4} />
                 <Button position={[3, -1, 2]} icon={cSharp} color="#aa00ff" floatSpeed={1.8} />
             </group>

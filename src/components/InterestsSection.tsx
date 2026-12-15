@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Canvas3D } from "./Canvas3D";
+import { Handball } from "./Handball";
 import { ComputerCanvas } from "./ComputerCanvas";
 import { textEntry } from "../utils/animations";
 import { Card, CardContent } from "@/components/ui/card";
@@ -87,10 +88,13 @@ export const InterestsSection = () => {
                 <Canvas3D
                   modelPath="/3d_models/dumbbells.glb"
                   cameraPosition={isMobile ? [-60, 0, 0] : [-40, 0, 0]}
-                  scale={isMobile ? 0.009 : 0.01}
-                  position={isMobile ? [0, 0, 0] : [0, 0, 12]}
-                  rotation={[0.1, 0.1, 0]}
-                />
+                  scale={0.01}
+                  position={isMobile ? [0, -0.2, 1.6] : [0, -0.2, 10.6]}
+                  rotation={[0.42, 0.1, 0]}
+                >
+                  {/* the dumbbell leans against the ball with its left plate */}
+                  <Handball position={isMobile ? [0, -0.5, -3.94] : [0, -0.5, 5.06]} radius={2.2} />
+                </Canvas3D>
             </div>
             <div className="relative z-10 w-full max-w-7xl mx-auto px-8 pointer-events-none md:h-full md:flex md:items-center">
                 <div className="w-full md:w-1/2 pointer-events-auto mt-4 md:mt-0">

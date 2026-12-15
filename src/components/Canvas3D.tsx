@@ -13,6 +13,7 @@ interface CanvasProps {
   scale?: number;
   position?: [number, number, number];
   rotation?: [number, number, number];
+  children?: React.ReactNode;
 }
 
 // Wrapper component that adds subtle floating animation
@@ -46,6 +47,7 @@ export const Canvas3D: React.FC<CanvasProps> = ({
   scale = 0.11,
   position = [0, 0, 0],
   rotation = [0, -1.5, 0],
+  children,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { margin: "-50px" });
@@ -75,6 +77,7 @@ export const Canvas3D: React.FC<CanvasProps> = ({
             position={position} 
             rotation={rotation} 
           />
+          {children}
         </Suspense>
         <Preload all />
       </Canvas>
